@@ -4,7 +4,7 @@ public class UI_Controller : NewMonoBehaviour
 {
     [SerializeField] private UI_TotalEnemy uiTotalEnemy;
     public UI_TotalEnemy _uiTotalEnemy => uiTotalEnemy;
-
+    
     protected override void LoadComponents()
     {
         base.LoadComponents();

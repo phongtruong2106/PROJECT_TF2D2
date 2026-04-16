@@ -4,20 +4,34 @@ using UnityEngine;
 public class Enemy : NewMonoBehaviour
 {
     public static event Action OnAnyEnemyRemoved;
+    [SerializeField] private Enemy_HealthBar healthBar;
+    
 
     private Path path;
     private int currentIndex = 0;
 
     private float speed;
     [SerializeField] private int hp;
+    protected override void LoadComponents()
+    {
+        base.LoadComponents();
+        this.Load_EnemyHealthBar();
+    }
+    private void Load_EnemyHealthBar()
+    {
+        if (healthBar != null) return;
+        healthBar = GetComponentInChildren<Enemy_HealthBar>();
+    }
 
-    public void Init(EnemyData data, Path path)
+   public void Init(EnemyData data, Path path)
     {
         this.path = path;
         this.speed = data.speed;
         this.hp = data.hp;
 
         transform.position = path.GetPoint(0).position;
+
+        healthBar.Init(hp);
     }
 
     private void Update()
@@ -52,6 +66,8 @@ public class Enemy : NewMonoBehaviour
     public void TakeDamage(int dmg)
     {
         hp -= dmg;
+
+        healthBar.Change(-dmg);
 
         if (hp <= 0)
         {

@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a46a3572f4337fc4c832a295556371fc, type: 3}
+  m_Name: T_Deck_3
+  m_EditorClassIdentifier: Assembly-CSharp::TowerDeckData
+  prefab: {fileID: 4289903776943344467, guid: 9793a5ffb567fff4a89b9afc2c624d89, type: 3}
+  icon: {fileID: -2049629667982031801, guid: 3fdfd5a30fcac404daa80f65c9e55daa, type: 3}
+  cost: 6

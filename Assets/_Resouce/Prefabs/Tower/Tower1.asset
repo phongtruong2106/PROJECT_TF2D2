@@ -15,5 +15,5 @@ MonoBehaviour:
   type: 0
   range: 28.6
   fireRate: 1
-  damage: 20
+  damage: 5
   buffAmount: 0
