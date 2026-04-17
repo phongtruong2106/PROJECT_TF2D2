@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 public class Enemy : NewMonoBehaviour
@@ -12,10 +13,18 @@ public class Enemy : NewMonoBehaviour
 
     private float speed;
     [SerializeField] private int hp;
+    [SerializeField] private Animator animator;
+    private bool isDead = false;
     protected override void LoadComponents()
     {
         base.LoadComponents();
         this.Load_EnemyHealthBar();
+        this.Load_Animator();
+    }
+    private void Load_Animator()
+    {
+        if (animator != null) return;
+        animator = gameObject.GetComponentInChildren<Animator>();
     }
     private void Load_EnemyHealthBar()
     {
@@ -51,6 +60,14 @@ public class Enemy : NewMonoBehaviour
 
         Transform target = path.GetPoint(currentIndex);
 
+        Vector2 dir = (target.position - transform.position).normalized;
+
+        if (dir.magnitude > 0.01f)
+        {
+            animator.SetFloat("MoveX", dir.x);
+            animator.SetFloat("MoveY", dir.y);
+        }
+
         transform.position = Vector2.MoveTowards(
             transform.position,
             target.position,
@@ -80,7 +97,18 @@ public class Enemy : NewMonoBehaviour
     }
     private void Die()
     {
+        if (isDead) return;
+        isDead = true;
         OnAnyEnemyRemoved?.Invoke();
+        speed = 0;
+        GetComponent<Collider2D>().enabled = false;
+        animator.SetTrigger("Die");
+        StartCoroutine(WaitDeath());
+    }
+    private IEnumerator WaitDeath()
+    {
+        yield return new WaitForSeconds(0.5f); 
+
         Destroy(gameObject);
     }
 

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: E2
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   prefab: {fileID: 3742890875507269787, guid: 1e9624ccf7b139a4599c74a65c7f9172, type: 3}
-  speed: 10
+  speed: 13
   hp: 200

@@ -8,16 +8,34 @@ public class Tower : MonoBehaviour
 
     private float fireCooldown;
     private Enemy currentTarget;
+    [SerializeField] private Animator animator;
+    private Vector2 lastDir = Vector2.down;
 
     private void Update()
     {
         FindTarget();
-
-        RotateToTarget();
-
+        animator.SetBool("HasTarget", currentTarget != null);
+       // RotateToTarget();
+        UpdateDirection();
         Attack();
     }
+    private void UpdateDirection()
+    {
+        if (currentTarget != null)
+        {
+            Vector2 dir = (currentTarget.transform.position - transform.position).normalized;
 
+            lastDir = dir;
+
+            animator.SetFloat("DirX", dir.x);
+            animator.SetFloat("DirY", dir.y);
+        }
+        else
+        {
+            animator.SetFloat("DirX", lastDir.x);
+            animator.SetFloat("DirY", lastDir.y);
+        }
+    }
     private  void FindTarget()
     {
         if (currentTarget != null)
@@ -57,21 +75,21 @@ public class Tower : MonoBehaviour
         currentTarget = best;
     }
 
-    private void RotateToTarget()
-    {
-        if (currentTarget == null) return;
+    // private void RotateToTarget()
+    // {
+    //     if (currentTarget == null) return;
 
-        Vector3 dir = currentTarget.transform.position - transform.position;
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+    //     Vector3 dir = currentTarget.transform.position - transform.position;
+    //     float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
 
-        Quaternion targetRot = Quaternion.Euler(0, 0, angle - 90f);
+    //     Quaternion targetRot = Quaternion.Euler(0, 0, angle - 90f);
 
-        transform.rotation = Quaternion.RotateTowards(
-            transform.rotation,
-            targetRot,
-            360f * Time.deltaTime
-        );
-    }
+    //     transform.rotation = Quaternion.RotateTowards(
+    //         transform.rotation,
+    //         targetRot,
+    //         360f * Time.deltaTime
+    //     );
+    // }
 
     private void Attack()
     {
@@ -81,6 +99,7 @@ public class Tower : MonoBehaviour
 
         if (fireCooldown <= 0f)
         {
+            animator.SetTrigger("Attack"); 
             currentTarget.TakeDamage(data.damage);
 
             fireCooldown = 1f / data.fireRate;
