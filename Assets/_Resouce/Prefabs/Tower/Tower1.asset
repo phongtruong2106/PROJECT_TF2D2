@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tower1
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   type: 0
-  range: 28.6
+  range: 15
   fireRate: 1
   damage: 5
   buffAmount: 0

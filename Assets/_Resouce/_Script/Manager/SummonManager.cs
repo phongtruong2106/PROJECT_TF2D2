@@ -4,13 +4,16 @@ public class SummonManager : NewMonoBehaviour
 {
     public static SummonManager Instance;
     [Header("Point Config")]
-    [SerializeField] private int maxPoint = 10;
+    public int maxPoint = 10;
     [SerializeField] private int currentPoint = 0;
     [SerializeField] private float regenRate = 1f;
     [Header("Tower Limit")]
     [SerializeField] private int maxTower = 5;
     private int currentTower = 0;
     private float timer;
+    private bool isRegenStopped = false;
+    private bool canRegen = false;
+    [SerializeField] private bool isRegen = false;
     protected override void Awake()
     {
         base.Awake();
@@ -18,12 +21,20 @@ public class SummonManager : NewMonoBehaviour
     }
     private void Update()
     {
+        if (!isRegen) return;
         RegenPoint();
     }
 
     private void RegenPoint()
     {
-        if (currentPoint >= maxPoint) return;
+        if (!canRegen) return;
+        if (isRegenStopped) return;
+
+        if (currentPoint >= maxPoint)
+        {
+            isRegenStopped = true;
+            return;
+        }
 
         timer += Time.deltaTime;
 
@@ -31,7 +42,14 @@ public class SummonManager : NewMonoBehaviour
         {
             timer = 0f;
             currentPoint++;
+
+            TowerSlotManager.Instance.RefreshAll();
         }
+    }
+    public void ResetRegen()
+    {
+        isRegenStopped = false;
+        currentPoint = 0;
     }
     public bool CanBuild(int cost)
     {
@@ -43,6 +61,7 @@ public class SummonManager : NewMonoBehaviour
         if (currentPoint < 0) currentPoint = 0;
 
         currentTower++;
+        TowerSlotManager.Instance.RefreshAll();
     }
     public void RemoveTower()
     {
@@ -52,6 +71,15 @@ public class SummonManager : NewMonoBehaviour
     public bool CanSpend(int cost)
     {
         return currentPoint >= cost;
+    }
+    public void StartRegen()
+    {
+        canRegen = true;
+        isRegen = true;
+    }
+    public void StopRegen()
+    {
+        isRegen = false;
     }
     public int GetPoint() => currentPoint;
     public int GetCurrentTower() => currentTower;

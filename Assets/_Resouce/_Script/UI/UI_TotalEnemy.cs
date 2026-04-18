@@ -26,6 +26,6 @@ public class UI_TotalEnemy : NewMonoBehaviour
     }
     private void UpdateUI(int count)
     {
-        totalEnemyText.text = $"Enemy: {count}";
+        totalEnemyText.text = $"{count}";
     }
 }

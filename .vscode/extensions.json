@@ -1,5 +1,7 @@
 {
     "recommendations": [
-      "visualstudiotoolsforunity.vstuc"
+      "visualstudiotoolsforunity.vstuc",
+      "cemuka.unity-code-snippets",
+      "diegosarmentero.unity-dots-snippets"
     ]
 }

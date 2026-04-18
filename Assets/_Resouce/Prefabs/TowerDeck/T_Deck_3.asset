@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: T_Deck_3
   m_EditorClassIdentifier: Assembly-CSharp::TowerDeckData
   prefab: {fileID: 4289903776943344467, guid: 9793a5ffb567fff4a89b9afc2c624d89, type: 3}
-  icon: {fileID: -2049629667982031801, guid: 3fdfd5a30fcac404daa80f65c9e55daa, type: 3}
+  icon: {fileID: -3052030603625313643, guid: 9070fcb0cdbf7494cbbcc84eb6fa1670, type: 3}
   cost: 6
+  range: 0

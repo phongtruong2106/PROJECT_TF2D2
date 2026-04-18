@@ -6,4 +6,5 @@ public class TowerDeckData : ScriptableObject
     public GameObject prefab;
     public Sprite icon;
     public int cost;
+    public float range;
 }

@@ -107,6 +107,9 @@ Assets/_Resouce/_Script/
  Path/
   Path.cs
   PathManager.cs
+ Slot/
+  Slot.cs
+  SlotManager.cs
  Tower/
   Tower.cs
   TowerData.cs

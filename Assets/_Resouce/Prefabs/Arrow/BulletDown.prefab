@@ -120,7 +120,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d6910f061f09ca4eaf712b2c9bc8c55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower_Bullet
-  speed: 150
+  speed: 250
   damage: 20
 --- !u!1 &6761082795895038353
 GameObject:

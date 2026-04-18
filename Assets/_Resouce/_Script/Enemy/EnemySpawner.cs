@@ -4,20 +4,23 @@ using UnityEngine;
 public class EnemySpawner : NewMonoBehaviour
 {
     [SerializeField] private WaveConfig[] waves;
-   
+
     private int currentWave = 0;
 
     private int totalEnemyCount; // total enemy in all waves
     public static System.Action<int> OnEnemyCountChanged;
+    public static EnemySpawner Instance;
+    private Coroutine spawnRoutine;
 
+    protected override void Awake()
+    {
+        base.Awake();
+        Instance = this;
+    }
     protected override void Start()
     {
         CountTotalEnemy();
-        OnEnemyCountChanged?.Invoke(totalEnemyCount);
-
-        Enemy.OnAnyEnemyRemoved += OnEnemyRemoved;
-
-        StartCoroutine(RunWaves());
+        OnEnemyCountChanged?.Invoke(totalEnemyCount); //
     }
 
     private void OnDestroy()
@@ -88,5 +91,25 @@ public class EnemySpawner : NewMonoBehaviour
 
         Enemy enemy = obj.GetComponent<Enemy>();
         enemy.Init(data, path);
+    }
+    public void StartSpawning()
+    {
+        CountTotalEnemy();
+        OnEnemyCountChanged?.Invoke(totalEnemyCount);
+
+        if (spawnRoutine != null)
+            StopCoroutine(spawnRoutine);
+
+        spawnRoutine = StartCoroutine(RunWaves());
+
+        Enemy.OnAnyEnemyRemoved -= OnEnemyRemoved;
+        Enemy.OnAnyEnemyRemoved += OnEnemyRemoved;
+    }
+
+
+    public void StopSpawning()
+    {
+        if (spawnRoutine != null)
+            StopCoroutine(spawnRoutine);
     }
 }

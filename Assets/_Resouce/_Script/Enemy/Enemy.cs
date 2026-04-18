@@ -6,7 +6,7 @@ public class Enemy : NewMonoBehaviour
 {
     public static event Action OnAnyEnemyRemoved;
     [SerializeField] private Enemy_HealthBar healthBar;
-    
+
 
     private Path path;
     private int currentIndex = 0;
@@ -15,6 +15,8 @@ public class Enemy : NewMonoBehaviour
     [SerializeField] private int hp;
     [SerializeField] private Animator animator;
     private bool isDead = false;
+    public static event Action OnEnemyReachedEnd;
+    public static event Action OnEnemyKilled;
     protected override void LoadComponents()
     {
         base.LoadComponents();
@@ -32,7 +34,7 @@ public class Enemy : NewMonoBehaviour
         healthBar = GetComponentInChildren<Enemy_HealthBar>();
     }
 
-   public void Init(EnemyData data, Path path)
+    public void Init(EnemyData data, Path path)
     {
         this.path = path;
         this.speed = data.speed;
@@ -93,13 +95,14 @@ public class Enemy : NewMonoBehaviour
     }
     public float GetProgress()
     {
-        return currentIndex; 
+        return currentIndex;
     }
     private void Die()
     {
         if (isDead) return;
         isDead = true;
         OnAnyEnemyRemoved?.Invoke();
+        OnEnemyKilled?.Invoke();
         speed = 0;
         GetComponent<Collider2D>().enabled = false;
         animator.SetTrigger("Die");
@@ -107,7 +110,7 @@ public class Enemy : NewMonoBehaviour
     }
     private IEnumerator WaitDeath()
     {
-        yield return new WaitForSeconds(0.5f); 
+        yield return new WaitForSeconds(0.5f);
 
         Destroy(gameObject);
     }
@@ -115,7 +118,7 @@ public class Enemy : NewMonoBehaviour
     private void ReachEnd()
     {
         Debug.Log("Enemy reached end!");
-
+        OnEnemyReachedEnd?.Invoke();
         OnAnyEnemyRemoved?.Invoke();
         Destroy(gameObject);
     }

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Tower : MonoBehaviour
@@ -10,9 +9,11 @@ public class Tower : MonoBehaviour
     private Enemy currentTarget;
     [SerializeField] private Animator animator;
     private Vector2 lastDir = Vector2.down;
+    [SerializeField] private bool isPreview = false;
 
     private void Update()
     {
+        if (isPreview) return;
         FindTarget();
         animator.SetBool("HasTarget", currentTarget != null);
        // RotateToTarget();
@@ -103,6 +104,15 @@ public class Tower : MonoBehaviour
             //currentTarget.TakeDamage(data.damage);
 
             fireCooldown = 1f / data.fireRate;
+        }
+    }
+    public void SetPreview(bool value)
+    {
+        isPreview = value;
+
+        if (animator != null)
+        {
+            animator.enabled = !value; 
         }
     }
     public Vector2 GetShootDirection()

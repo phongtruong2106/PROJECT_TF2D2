@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class UI_TowerInfo : NewMonoBehaviour
 {
@@ -23,7 +22,7 @@ public class UI_TowerInfo : NewMonoBehaviour
     private void UpdateTowerInfo()
     {
         var sm = SummonManager.Instance;
-        text.text = $"Tower: {sm.GetCurrentTower()}/{sm.GetMaxTower()}";
+        text.text = $"{sm.GetCurrentTower()}/{sm.GetMaxTower()}";
     }
 
 }

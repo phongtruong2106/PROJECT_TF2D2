@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a46a3572f4337fc4c832a295556371fc, type: 3}
   m_Name: T_Deck_2
   m_EditorClassIdentifier: Assembly-CSharp::TowerDeckData
-  prefab: {fileID: 6671542261909167936, guid: 654ed9afc11f26e4b9d92aec0f873706, type: 3}
-  icon: {fileID: -1995506308148646864, guid: f0968a74a9aa06845964f18cd32a74e5, type: 3}
-  cost: 4
+  prefab: {fileID: 7166925122119249857, guid: 2b32fe9857d36f542904b4c081fd44c9, type: 3}
+  icon: {fileID: -3542156647244760916, guid: ba3f3a3d143cb2249a0d113da527bc00, type: 3}
+  cost: 2
+  range: 15

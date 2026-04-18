@@ -23,6 +23,6 @@ public class UI_SummonPoint : NewMonoBehaviour
     private void UpadtePointSummer()
     {
         int point = SummonManager.Instance.GetPoint();
-        text.text = "Point: " + point;
+        text.text = "" + point;
     }
 }

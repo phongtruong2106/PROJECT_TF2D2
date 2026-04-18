@@ -4,9 +4,11 @@ using UnityEngine.InputSystem;
 public class TowerPreviewManager : MonoBehaviour
 {
     public static TowerPreviewManager Instance;
+    private TowerRangeVisual previewRange;
 
     private GameObject currentPreview;
     private TowerDeckData currentData;
+
 
     private void Awake()
     {
@@ -20,7 +22,7 @@ public class TowerPreviewManager : MonoBehaviour
         FollowMouse();
     }
 
-    void FollowMouse()
+    private void FollowMouse()
     {
         Vector3 mouseScreen = Mouse.current.position.ReadValue();
 
@@ -33,7 +35,6 @@ public class TowerPreviewManager : MonoBehaviour
         currentPreview.transform.position = worldPos;
     }
 
-    //gọi khi click slot
     public void StartPreview(TowerDeckData data)
     {
         currentData = data;
@@ -47,6 +48,17 @@ public class TowerPreviewManager : MonoBehaviour
 
         //ghost mode
         SetPreviewVisual(currentPreview);
+        previewRange = currentPreview.GetComponent<TowerRangeVisual>();
+        if (previewRange != null)
+        {
+            previewRange.SetRange(data.range);
+            previewRange.Show();
+        }
+        var tower = currentPreview.GetComponent<Tower>();
+        if (tower != null)
+        {
+            tower.SetPreview(true);
+        }
     }
 
     private void SetPreviewVisual(GameObject obj)
@@ -56,25 +68,27 @@ public class TowerPreviewManager : MonoBehaviour
             col.enabled = false;
         }
 
-        foreach (var sr in obj.GetComponentsInChildren<SpriteRenderer>())
-        {
-            sr.color = new Color(1, 1, 1, 0.5f);
-        }
+    
     }
 
     public void ConfirmBuild(Vector3 position)
     {
-        if (currentData == null) return;
+         if (currentData == null) return;
         if (!SummonManager.Instance.CanBuild(currentData.cost))
         {
-            Debug.Log("Không đủ điều kiện build!");
             CancelPreview();
             return;
         }
 
         SummonManager.Instance.Spend(currentData.cost);
 
-        Instantiate(currentData.prefab, position, Quaternion.identity);
+        GameObject tower = Instantiate(currentData.prefab, position, Quaternion.identity);
+
+        TowerRangeVisual range = tower.GetComponentInChildren<TowerRangeVisual>();
+        if (range != null)
+        {
+            range.Hide();
+        }
 
         Destroy(currentPreview);
         currentPreview = null;
@@ -87,6 +101,7 @@ public class TowerPreviewManager : MonoBehaviour
             Destroy(currentPreview);
             currentPreview = null;
             currentData = null;
+            previewRange = null;
         }
     }
     public bool IsPreviewing()

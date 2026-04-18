@@ -4,7 +4,7 @@ using UnityEngine;
 public class TowerSlotController : NewMonoBehaviour
 {
     [SerializeField] private List<TowerSlot> slots = new();
-    [SerializeField] private TowerDeckData[] towerDatas;
+    [SerializeField] private List<TowerDeckData> towerDatas = new();
     
     protected override void Awake()
     {
@@ -40,13 +40,39 @@ public class TowerSlotController : NewMonoBehaviour
     {
         return slots;
     }
-    private  void SetupSlots()
+    private void SetupSlots()
     {
         for (int i = 0; i < slots.Count; i++)
         {
-            if (i >= towerDatas.Length) break;
-
-            slots[i].SetTowerData(towerDatas[i]);
+            if (i < towerDatas.Count)
+            {
+                slots[i].SetTowerData(towerDatas[i]);
+            }
+            else
+            {
+                slots[i].SetTowerData(null); // clear slot
+            }
         }
+    }
+    public void AddTower(TowerDeckData data)
+    {
+        if (towerDatas.Contains(data)) return;
+
+        if (towerDatas.Count >= slots.Count)
+        {
+            Debug.Log("Full slot");
+            return;
+        }
+
+        towerDatas.Add(data);
+        SetupSlots();
+    }
+
+    public void RemoveTower(TowerDeckData data)
+    {
+        if (!towerDatas.Contains(data)) return;
+
+        towerDatas.Remove(data);
+        SetupSlots();
     }
 }
