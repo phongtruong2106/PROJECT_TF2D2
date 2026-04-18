@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3781526710104762249}
   - component: {fileID: 8200359982959677616}
   - component: {fileID: 8964446109907068861}
+  - component: {fileID: -1254984717925437595}
   m_Layer: 0
   m_Name: BulletDown
   m_TagString: Untagged
@@ -64,7 +65,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -107,6 +108,20 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &-1254984717925437595
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5772684420156364205}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6910f061f09ca4eaf712b2c9bc8c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tower_Bullet
+  speed: 150
+  damage: 20
 --- !u!1 &6761082795895038353
 GameObject:
   m_ObjectHideFlags: 0

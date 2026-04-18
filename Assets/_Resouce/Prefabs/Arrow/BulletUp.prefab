@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 3255009073877802857}
   - component: {fileID: 8515597394426216403}
   - component: {fileID: 1879557368764582066}
+  - component: {fileID: 7779322077115151193}
   m_Layer: 0
   m_Name: BulletUp
   m_TagString: Untagged
@@ -182,7 +183,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -198,3 +199,17 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1.3210316}
   m_EdgeRadius: 0
+--- !u!114 &7779322077115151193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4385986237245397595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d6910f061f09ca4eaf712b2c9bc8c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tower_Bullet
+  speed: 150
+  damage: 20

@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemySpawner : NewMonoBehaviour
 {
     [SerializeField] private WaveConfig[] waves;
-
+   
     private int currentWave = 0;
 
     private int totalEnemyCount; // total enemy in all waves

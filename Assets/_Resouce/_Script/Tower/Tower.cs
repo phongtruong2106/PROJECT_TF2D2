@@ -100,12 +100,15 @@ public class Tower : MonoBehaviour
         if (fireCooldown <= 0f)
         {
             animator.SetTrigger("Attack"); 
-            currentTarget.TakeDamage(data.damage);
+            //currentTarget.TakeDamage(data.damage);
 
             fireCooldown = 1f / data.fireRate;
         }
     }
-
+    public Vector2 GetShootDirection()
+    {
+        return lastDir.normalized;
+    }
     private void OnDrawGizmosSelected()
     {
         if (data == null) return;

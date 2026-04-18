@@ -125,6 +125,37 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   animator: {fileID: 647985825127817884}
+--- !u!1 &6793994719131707853
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2818302776026707871}
+  m_Layer: 0
+  m_Name: bulletPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2818302776026707871
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6793994719131707853}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2081291393545159955}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7157533327843666620
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,6 +167,7 @@ GameObject:
   - component: {fileID: 2081291393545159955}
   - component: {fileID: 869739296111936956}
   - component: {fileID: 647985825127817884}
+  - component: {fileID: 2710531584377898049}
   m_Layer: 0
   m_Name: S_Idle_0
   m_TagString: Untagged
@@ -155,7 +187,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 4.2, z: 0}
   m_LocalScale: {x: 41.48, y: 41.48, z: 41.48}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 2818302776026707871}
   m_Father: {fileID: 5949275542439837501}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &869739296111936956
@@ -239,3 +272,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2710531584377898049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7157533327843666620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1fe65fc925e57747aeee65529fdf588, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Tower_EventAnimation
+  BulletPrefab_Up: {fileID: 4385986237245397595, guid: 6a47fdc5f512cf64886701327a90448f, type: 3}
+  BulletPrefab_Down: {fileID: 5772684420156364205, guid: 0e5286d310f4e4046946a66d723e3909, type: 3}
+  BulletPrefab_Left: {fileID: 4609545725068746851, guid: b955068fe9b68fb40b6536a95a6310ec, type: 3}
+  BulletPrefab_Right: {fileID: 6052745529769834152, guid: 8eb8d93ee77d55a4291400ab24d494ae, type: 3}
+  shootPoint: {fileID: 2818302776026707871}
+  tower: {fileID: 0}

@@ -5,6 +5,7 @@ public class TowerSlotController : NewMonoBehaviour
 {
     [SerializeField] private List<TowerSlot> slots = new();
     [SerializeField] private TowerDeckData[] towerDatas;
+    
     protected override void Awake()
     {
         base.Awake();
